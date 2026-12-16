@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; media-src blob:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#11191c">
+  <meta name="referrer" content="no-referrer">
+  <title>Объект 17 · Студия озвучивания</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./studio.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2m-7 9v3m-4 0h8"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+    <symbol id="list" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.2M3 12h.2M3 19h.2"/></symbol>
+    <symbol id="exit" viewBox="0 0 24 24"><path d="M10 3H4v18h6m-1-9h12m-5-5 5 5-5 5"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></symbol>
+    <symbol id="note" viewBox="0 0 24 24"><path d="M4 5h16v12h-9l-5 4v-4H4zM8 9h8m-8 4h5"/></symbol>
+    <symbol id="playIcon" viewBox="0 0 24 24"><path d="M6 4v16l13-8Z" fill="currentColor"/></symbol>
+    <symbol id="pauseIcon" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+  </svg>
+  <header class="top">
+    <div class="brand"><svg class="logo" viewBox="0 0 48 44" aria-hidden="true"><path fill="currentColor" d="M1 1h46v42H1z"/><path fill="#172022" d="M8 12 16 7h5v30h-7V16l-6 3zM24 7h18v6l-9 24h-8l9.5-23.5H24z"/></svg>
+      <span>ОБЪЕКТ 17</span></div>
+    <span class="topTitle">Студия озвучивания</span>
+    <span class="status" id="status"><i></i><span id="statusText">Микрофон выключен</span></span>
+    <div id="actions" hidden>
+      <button id="zip" class="primary" disabled><svg><use href="#down"/></svg><span>Скачать </span>ZIP</button>
+      <button id="leave" aria-label="Сменить роль" title="Сменить роль"><svg><use href="#exit"/></svg><span>Сменить роль</span></button>
+    </div>
+  </header>
+  <main id="entry">
+    <div class="desk">
+      <section class="illustration" aria-label="Студийный магнитофон">
+        <img src="./deck.svg" width="640" height="510" alt="Катушечный магнитофон с двумя стрелочными индикаторами">
+      </section>
+      <section class="login">
+        <div class="eyebrow"><span class="bars"></span> АППАРАТНАЯ</div>
+        <h1>Вход в студию</h1>
+        <p>Введите код роли, который вам прислал режиссёр.</p>
+        <form id="loginForm" autocomplete="off">
+          <label for="code">Код роли</label>
+          <div class="field"><svg><use href="#lock"/></svg><input id="code" type="password" placeholder="Введите код" autocomplete="off" autocapitalize="off" spellcheck="false" required></div>
+          <p id="entryError" class="error" role="alert" hidden></p>
+          <button type="submit" class="primary" id="enter" disabled><span id="enterText">Открыть роль</span><svg><use href="#arrow"/></svg></button>
+        </form>
+        <p class="privacy"><svg><use href="#mic"/></svg>Микрофон включится только при записи. Дубли останутся в этом браузере.</p>
+        <noscript>Для работы студии включите JavaScript.</noscript>
+      </section>
+    </div>
+    <footer><span>ОБЪЕКТ 17</span><i></i><span>СТУДИЯ ЗВУКОЗАПИСИ</span></footer>
+  </main>
+  <main id="studio" hidden>
+    <aside id="sidebar">
+      <section class="role">
+        <div class="eyebrow">ВАША РОЛЬ</div>
+        <h2 id="roleName"></h2>
+        <p id="roleDirection"></p>
+        <div class="flex"><span>Готово</span><strong id="count"></strong></div>
+        <progress id="progress" aria-label="Готовность"></progress>
+      </section>
+      <div class="filter">
+        <div class="field"><svg><use href="#search"/></svg><input type="search" id="searchField" aria-label="Поиск по тексту и сцене" placeholder="Найти реплику или сцену"></div>
+        <label><input type="checkbox" id="missing"> Только без записи</label>
+      </div>
+      <nav id="lines" aria-label="Реплики"></nav>
+    </aside>
+    <section class="work">
+      <div class="workHead">
+        <button id="toggle" aria-expanded="false" aria-controls="sidebar"><svg><use href="#list"/></svg><span id="mobileName"></span><span id="mobileCount"></span></button>
+        <div class="position"><div class="eyebrow">РЕПЛИКА</div><span id="position"></span></div>
+        <div class="nav">
+          <button id="prev" title="Предыдущая реплика" aria-label="Предыдущая реплика"><svg class="back"><use href="#arrow"/></svg></button>
+          <button id="next" title="Следующая реплика" aria-label="Следующая реплика"><span>Далее</span><svg><use href="#arrow"/></svg></button>
+        </div>
+      </div>
+      <article id="cue">
+        <div id="scene"></div>
+        <h1 id="text" tabindex="-1"></h1>
+        <details id="translation"><summary>Перевод</summary><p id="en" lang="en"></p></details>
+        <div class="direction" id="directionBlock"><div class="eyebrow"><svg><use href="#note"/></svg> РЕЖИССУРА</div><p id="direction"></p></div>
+      </article>
+      <section class="recorder">
+        <p id="notice" role="status" hidden></p>
+        <div class="transport">
+          <div class="flex readout">
+            <strong id="take"></strong><span id="state" aria-live="polite"></span>
+            <time id="clock">00:00</time>
+          </div>
+          <div id="signal"><canvas id="meter" aria-label="Уровень звука"></canvas>
+            <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Позиция воспроизведения" hidden>
+          </div>
+          <div class="scale" id="scale"><span>−60</span><span>−36</span><span>−24</span><span>−12</span><span>−6</span><span>0 дБ</span></div>
+          <div class="controls">
+            <button id="record"><span class="recordDot"></span><span id="recordText">Записать</span></button>
+            <button id="play" disabled><svg><use id="playIconUse" href="#playIcon"/></svg><span id="playText">Прослушать</span></button>
+          </div>
+        </div>
+        <div class="help"><span>Записи хранятся в этом браузере. Передайте ZIP режиссёру вручную.</span><span>Пробел · запись</span></div>
+        <audio id="audio" preload="metadata"></audio>
+      </section>
+    </section>
+  </main>
+</body>
+</html>

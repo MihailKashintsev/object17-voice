@@ -1,0 +1,10 @@
+*
+!.gitignore
+!.nojekyll
+!index.html
+!*.js
+!*.css
+!*.svg
+!*.woff2
+!packs/
+!packs/*.bin
