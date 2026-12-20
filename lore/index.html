@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Объект 17 · Книга</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="book.css">
+<script defer src="read.js"></script>
+<link rel="stylesheet" href="../nav.css">
+</head>
+<body>
+<div class="o17-nav" role="navigation" aria-label="Разделы проекта">
+  <a href="../" class="o17-link o17-home">
+    <svg class="o17-mark" aria-hidden="true" focusable="false" width="26" height="22" viewBox="0 0 26 22">
+      <path d="M3.5 2a10 10 0 0 0 0 13M7 5a5.5 5.5 0 0 0 0 7M22.5 2a10 10 0 0 1 0 13M19 5a5.5 5.5 0 0 1 0 7M9 20l4-11.5L17 20m-6.5-4h5"/>
+      <circle cx="13" cy="8.5" r="2" fill="currentColor" stroke="none"/>
+    </svg>
+    Объект 17 · Запись
+  </a>
+  <a href="../casting/" class="o17-link">Кастинг</a>
+  <a href="../lore/" aria-current="page" class="o17-link">Лор</a>
+</div>
+
+<main id="closed">
+<div class="volume">
+<div class="front" aria-hidden="true"><div>R E N D E R G A M E S</div><b>Объект 17</b><span>Северный Урал</span><em>✦</em></div>
+<div class="leaf"><form id="unlock">
+<div class="rubric">ЗАКРЫТОЕ ИЗДАНИЕ</div>
+<h1>Книга мира</h1>
+<p>История «Объекта 17», герои и их письма. В книге раскрыты все варианты финала.</p>
+<label for="pass">Пароль к книге</label>
+<div class="field"><input type="password" id="pass" autocomplete="current-password" maxlength="120" spellcheck="false" required><button type="button" id="show">Показать</button></div>
+<button id="go" class="ink">Открыть книгу <span>→</span></button>
+<div id="error" role="status"></div>
+</form></div>
+</div>
+</main>
+<main id="reader" hidden>
+<div class="toolbar"><button id="shelf" aria-expanded="false" aria-controls="catalog">☰　Оглавление</button>
+<div class="size"><button id="smaller" aria-label="Уменьшить шрифт">А−</button><button id="larger" aria-label="Увеличить шрифт">А+</button></div>
+<button id="lock">Закрыть книгу</button></div>
+<div class="spread">
+<aside id="catalog">
+<label class="rubric" for="find">Оглавление</label>
+<input type="search" id="find" placeholder="Поиск по всей книге" autocomplete="off" maxlength="120">
+<div id="groups"></div>
+<div id="matches" aria-live="polite"></div><div id="list"></div>
+</aside>
+<article>
+<div id="sheet" tabindex="-1"></div>
+<footer><button id="prev" aria-label="Предыдущая страница">← <span>Назад</span></button><span id="folio"></span><button id="next" aria-label="Следующая страница"><span>Дальше</span> →</button></footer>
+</article></div></main>
+</body></html>

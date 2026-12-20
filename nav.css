@@ -1,0 +1,114 @@
+/* One shared row. Only the studio and casting viewport calculations need its height. */
+.o17-nav,
+.o17-nav ~ :is(#entry, #studio, #lock) {
+  --o17-row: 40px;
+  --o17-height: calc(var(--o17-row) + env(safe-area-inset-top, 0px));
+}
+
+.o17-nav {
+  box-sizing: border-box;
+  display: flex;
+  align-items: stretch;
+  gap: clamp(6px, 1.5vw, 24px);
+  min-height: var(--o17-height);
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-left: max(4vw, env(safe-area-inset-left, 0px));
+  padding-right: max(4vw, env(safe-area-inset-right, 0px));
+  background: linear-gradient(100deg, #123832, #0d2927);
+  box-shadow: inset 0 -1px #e6b36752;
+  font: 600 14px/1.2 "Segoe UI", system-ui, sans-serif;
+  letter-spacing: .025em;
+}
+
+.o17-nav .o17-link {
+  display: inline-flex;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: var(--o17-row);
+  min-width: 44px;
+  padding: 0 8px;
+  color: #f2efdf;
+  font: inherit;
+  letter-spacing: inherit;
+  text-decoration: none;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+.o17-nav .o17-home { padding-left: 0; }
+.o17-nav .o17-mark {
+  width: 25px;
+  height: 22px;
+  flex: none;
+  color: #efbe76;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+
+.o17-nav .o17-link:hover { color: #ffda98; }
+.o17-nav .o17-link[aria-current="page"] {
+  color: #ffcb7c;
+  box-shadow: inset 0 -3px currentColor;
+}
+.o17-nav .o17-link:focus-visible {
+  outline: 2px solid #fff3c9;
+  outline-offset: -3px;
+}
+
+.o17-nav::after {
+  content: "";
+  flex: 1;
+  align-self: center;
+  height: 9px;
+  background:
+    repeating-linear-gradient(90deg, #e6b36791 0 1px, transparent 1px 5px) right center / 46px 9px no-repeat,
+    linear-gradient(#e6b36740, #e6b36740) left center / calc(100% - 56px) 1px no-repeat;
+}
+
+@media (max-width: 520px) {
+  .o17-nav,
+  .o17-nav ~ :is(#entry, #studio, #lock) { --o17-row: 44px; }
+  .o17-nav {
+    padding-inline: 12px;
+    gap: 2px;
+    letter-spacing: normal;
+    font-size: 13px;
+  }
+  .o17-nav .o17-link { padding-inline: 6px; gap: 6px; }
+  .o17-nav .o17-home { margin-right: auto; padding-left: 0; }
+  .o17-nav .o17-mark { width: 20px; }
+  .o17-nav::after { display: none; }
+}
+
+@media (max-height: 560px) {
+  .o17-nav,
+  .o17-nav ~ :is(#entry, #studio, #lock) { --o17-row: 34px; }
+}
+
+@media (max-width: 340px) {
+  .o17-nav .o17-mark { display: none; }
+}
+
+@media (forced-colors: active) {
+  .o17-nav .o17-link[aria-current="page"] { text-decoration: underline; }
+}
+
+.o17-nav ~ #studio {
+  height: calc(100vh - var(--head) - var(--o17-height));
+  height: calc(100dvh - var(--head) - var(--o17-height));
+}
+@media (min-width: 681px) {
+  .o17-nav ~ #entry {
+    min-height: calc(100vh - var(--head) - var(--o17-height));
+    min-height: calc(100dvh - var(--head) - var(--o17-height));
+  }
+}
+.o17-nav ~ #lock {
+  min-height: calc(100vh - var(--o17-height));
+  min-height: calc(100svh - var(--o17-height));
+}
